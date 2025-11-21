@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Stopwatch  </title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Manifest for PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000">
+
+    <!-- PWA iOS support -->
+    <link rel="apple-touch-icon" href="icon.png">
+
+    <script>
+       if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('serviceworker.js')
+        .then(() => console.log('Service Worker Registered'))
+        .catch((err) => console.log('SW Registration Failed:', err));
+}
+
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Stopwatch</h1>
+
+        <div id="display">00:00:00.00</div>
+
+        <div class="buttons">
+            <button id="start">Start</button>
+            <button id="pause">Pause</button>
+            <button id="reset">Reset</button>
+            <button id="lap">Lap</button>
+        </div>
+
+        <h2>Laps</h2>
+        <ul id="laps"></ul>
+    </div>
+
+    <!-- Dark/Light toggle -->
+    <button id="themeToggle" class="theme-btn">🌙</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
